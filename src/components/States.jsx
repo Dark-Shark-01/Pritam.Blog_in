@@ -1,0 +1,4 @@
+import { RefreshCw, PenLine, BookOpen } from 'lucide-react';import {Link} from 'react-router-dom';
+export function LoadingState(){return <div className="state-wrap"><div className="spinner"/><p>Gathering stories for you...</p></div>}
+export function ErrorState({message,onRetry}){return <div className="state-wrap"><h3>Something went wrong</h3><p>{message}</p><button className="button button-dark" onClick={onRetry}><RefreshCw size={16}/> Try again</button></div>}
+export function EmptyState({search=false}){return <div className="state-wrap"><BookOpen size={34}/><h3>{search?'No stories match your search.':'No stories yet. Be the first to share one.'}</h3><p>{search?'Try another keyword or clear your search.':'A good story can start right here.'}</p><Link className="button button-dark" to={search?'/explore':'/write'}><PenLine size={16}/>{search?'Explore stories':'Write your first story'}</Link></div>}

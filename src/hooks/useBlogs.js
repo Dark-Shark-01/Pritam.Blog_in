@@ -1,0 +1,3 @@
+import { useCallback, useEffect, useState } from 'react';
+import { getBlogs } from '../services/blogService';
+export default function useBlogs() { const [blogs,setBlogs]=useState([]); const [loading,setLoading]=useState(true); const [error,setError]=useState(''); const refresh=useCallback(async()=>{setLoading(true);setError('');try{setBlogs(await getBlogs());}catch(e){console.error('Unable to fetch blogs:',e);setError('We could not connect to the publishing server. Make sure JSON Server is running, then try again.');}finally{setLoading(false);}},[]);useEffect(()=>{refresh();},[refresh]);return {blogs,setBlogs,loading,error,refresh}; }
